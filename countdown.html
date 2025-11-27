@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store Opening Countdown</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: white;
+            color: #333;
+        }
+        
+        /* Top Banner */
+        .header {
+            background: #dc2626;
+            color: white;
+            padding: 15px 20px;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        @media (min-width: 768px) {
+            .header-content {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+        }
+        
+        .brand h1 {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .brand p {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+        
+        .contact-info {
+            text-align: center;
+        }
+        
+        .contact-info p {
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .contact-info .email {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+        
+        /* Main Countdown Section */
+        .countdown-section {
+            background: linear-gradient(135deg, #f97316, #dc2626);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        
+        .countdown-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .opening-banner {
+            background: #fbbf24;
+            color: #9a3412;
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+        
+        .main-title {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        @media (min-width: 768px) {
+            .main-title {
+                font-size: 42px;
+            }
+        }
+        
+        .subtitle {
+            font-size: 20px;
+            opacity: 0.9;
+            margin-bottom: 50px;
+        }
+        
+        /* Countdown Timer */
+        .countdown-timer {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        @media (min-width: 768px) {
+            .countdown-timer {
+                gap: 40px;
+            }
+        }
+        
+        .time-unit {
+            text-align: center;
+        }
+        
+        .time-box {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            padding: 25px 15px;
+            min-width: 90px;
+            margin-bottom: 10px;
+        }
+        
+        .time-number {
+            font-size: 42px;
+            font-weight: bold;
+            line-height: 1;
+        }
+        
+        .time-label {
+            font-size: 16px;
+            font-weight: 600;
+            opacity: 0.9;
+        }
+        
+        /* Info Section */
+        .info-section {
+            background: #f3f4f6;
+            padding: 50px 20px;
+            text-align: center;
+        }
+        
+        .company-name {
+            font-size: 28px;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 20px;
+        }
+        
+        .company-desc {
+            font-size: 18px;
+            color: #4b5563;
+            margin-bottom: 15px;
+        }
+        
+        .address {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            max-width: 500px;
+            margin: 0 auto;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .address p {
+            font-size: 16px;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+        
+        /* Services Section */
+        .services-section {
+            padding: 60px 20px;
+            background: white;
+        }
+        
+        .services-title {
+            font-size: 32px;
+            font-weight: bold;
+            text-align: center;
+            color: #1f2937;
+            margin-bottom: 40px;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        @media (min-width: 768px) {
+            .services-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        .service-card {
+            background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 4px solid #16a34a;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .service-card.plumbing {
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            border-left-color: #0ea5e9;
+        }
+        
+        .service-card h3 {
+            font-size: 22px;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 15px;
+        }
+        
+        .service-list {
+            list-style: none;
+        }
+        
+        .service-list li {
+            padding: 8px 0;
+            color: #4b5563;
+            font-size: 16px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .service-list li:before {
+            content: "•";
+            color: #16a34a;
+            font-weight: bold;
+            display: inline-block;
+            width: 20px;
+        }
+        
+        .service-card.plumbing .service-list li:before {
+            color: #0ea5e9;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #1f2937;
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+        }
+        
+        .footer-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+        
+        .contact-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        @media (min-width: 768px) {
+            .contact-buttons {
+                flex-direction: row;
+                justify-content: center;
+            }
+        }
+        
+        .contact-btn {
+            display: inline-block;
+            padding: 15px 25px;
+            background: #059669;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        
+        .contact-btn:hover {
+            background: #047857;
+        }
+        
+        .contact-btn.email {
+            background: #2563eb;
+        }
+        
+        .contact-btn.email:hover {
+            background: #1d4ed8;
+        }
+        
+        .copyright {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Banner -->
+    <header class="header">
+        <div class="header-content">
+            <div class="brand">
+                <h1>CRI Pumps</h1>
+                <p>Pumping trust...worldwide</p>
+            </div>
+            <div class="contact-info">
+                <p>94432 76299 / 99426 76299</p>
+                <p class="email">thangamco19@gmail.com</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Countdown Section -->
+    <section class="countdown-section">
+        <div class="countdown-container">
+            <div class="opening-banner">
+                * Grand Opening Soon!
+            </div>
+            <h2 class="main-title">We're Opening Next Wednesday!</h2>
+            <p class="subtitle">Your Trusted Electrical & Plumbing Partner</p>
+            
+            <div class="countdown-timer">
+                <div class="time-unit">
+                    <div class="time-box">
+                        <div id="days" class="time-number">6</div>
+                    </div>
+                    <div class="time-label">Days</div>
+                </div>
+                <div class="time-unit">
+                    <div class="time-box">
+                        <div id="hours" class="time-number">20</div>
+                    </div>
+                    <div class="time-label">Hours</div>
+                </div>
+                <div class="time-unit">
+                    <div class="time-box">
+                        <div id="minutes" class="time-number">19</div>
+                    </div>
+                    <div class="time-label">Minutes</div>
+                </div>
+                <div class="time-unit">
+                    <div class="time-box">
+                        <div id="seconds" class="time-number">10</div>
+                    </div>
+                    <div class="time-label">Seconds</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Section -->
+    <section class="info-section">
+        <h3 class="company-name">தங்கம் & கோ.</h3>
+        <p class="company-desc">E.B & எலக்ட்ரிகல் காண்டிராக்டர்</p>
+        <div class="address">
+            <p>ஓமலூர் to மேச்சேரி மெயின் ரோடு</p>
+            <p>தேவாஸ் காம்ளக்ஸ், பஞ்சகாளிப்பட்டி</p>
+            <p style="font-weight: bold;">ஓமலூர், சேலம் - 636 455</p>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section">
+        <h3 class="services-title">Our Services</h3>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Electrical Works</h3>
+                <ul class="service-list">
+                    <li>House Wiring & Industrial Wiring</li>
+                    <li>UPS Systems Installation</li>
+                    <li>CCTV Camera Setup</li>
+                    <li>Electrical Maintenance</li>
+                    <li>Safety Systems</li>
+                </ul>
+            </div>
+            <div class="service-card plumbing">
+                <h3>Plumbing Services</h3>
+                <ul class="service-list">
+                    <li>Water Pump Installation</li>
+                    <li>Pipeline Works</li>
+                    <li>CRI Pumps Sales & Service</li>
+                    <li>Maintenance & Repair</li>
+                    <li>Motor Installation</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <h3 class="footer-title">Contact Us Today!</h3>
+        <div class="contact-buttons">
+            <a href="tel:9443276299" class="contact-btn">📞 94432 76299</a>
+            <a href="tel:9942676299" class="contact-btn">📞 99426 76299</a>
+            <a href="mailto:thangamco19@gmail.com" class="contact-btn email">✉️ thangamco19@gmail.com</a>
+        </div>
+        <p class="copyright">&copy; 2025 தங்கம் & கோ. - CRI Pumps Authorized Partner. All rights reserved.</p>
+    </footer>
+
+    <!-- Countdown Script -->
+    <script>
+        function getNextWednesday() {
+            const today = new Date();
+            const dayOfWeek = today.getDay(); // 0 = Sunday, 3 = Wednesday
+            let daysUntilWednesday = (3 - dayOfWeek + 7) % 7;
+            if (daysUntilWednesday === 0) daysUntilWednesday = 7; // If today is Wednesday, show next Wednesday
+            const nextWednesday = new Date(today);
+            nextWednesday.setDate(today.getDate() + daysUntilWednesday);
+            nextWednesday.setHours(9, 0, 0, 0); // Set to 9:00 AM
+            return nextWednesday;
+        }
+
+        const countDownDate = getNextWednesday().getTime();
+
+        const countdownFunction = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = countDownDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerHTML = days;
+            document.getElementById("hours").innerHTML = hours;
+            document.getElementById("minutes").innerHTML = minutes;
+            document.getElementById("seconds").innerHTML = seconds;
+
+            if (distance < 0) {
+                clearInterval(countdownFunction);
+                document.getElementById("days").innerHTML = "0";
+                document.getElementById("hours").innerHTML = "0";
+                document.getElementById("minutes").innerHTML = "0";
+                document.getElementById("seconds").innerHTML = "0";
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
