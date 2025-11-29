@@ -4,29 +4,66 @@ import { Sparkles } from "lucide-react";
 
 const HeroSection = () => {
   const [timeLeft, setTimeLeft] = useState({
-    days: 6,
-    hours: 20,
-    minutes: 37,
-    seconds: 17,
+    days: 0,
+    hours: 0,
+    minutes: 0,
+    seconds: 0,
   });
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setTimeLeft((prev) => {
-        if (prev.seconds > 0) {
-          return { ...prev, seconds: prev.seconds - 1 };
-        } else if (prev.minutes > 0) {
-          return { ...prev, minutes: prev.minutes - 1, seconds: 59 };
-        } else if (prev.hours > 0) {
-          return { ...prev, hours: prev.hours - 1, minutes: 59, seconds: 59 };
-        } else if (prev.days > 0) {
-          return { ...prev, days: prev.days - 1, hours: 23, minutes: 59, seconds: 59 };
-        }
-        return prev;
-      });
-    }, 1000);
+    const calculateTimeToNextWednesday = () => {
+      const now = new Date();
+      const currentDay = now.getDay(); // 0=Sunday, 1=Monday, 2=Tuesday, 3=Wednesday
+      const currentHours = now.getHours();
+      const currentMinutes = now.getMinutes();
+      const currentSeconds = now.getSeconds();
+      
+      // Calculate days until next Wednesday
+      let daysUntilWednesday = 3 - currentDay;
+      if (daysUntilWednesday < 0) {
+        daysUntilWednesday += 7;
+      }
+      
+      // If it's Wednesday and before 9 AM, countdown to today 9 AM
+      if (daysUntilWednesday === 0 && currentHours < 9) {
+        daysUntilWednesday = 0;
+      } else if (daysUntilWednesday === 0 && currentHours >= 9) {
+        // If it's Wednesday and after 9 AM, countdown to next Wednesday
+        daysUntilWednesday = 7;
+      }
+      
+      // Calculate total milliseconds until next Wednesday 9:00:00 AM
+      const targetDate = new Date();
+      targetDate.setDate(now.getDate() + daysUntilWednesday);
+      targetDate.setHours(9, 0, 0, 0); // 9:00:00 AM
+      
+      const timeDifference = targetDate.getTime() - now.getTime();
+      
+      if (timeDifference > 0) {
+        const days = Math.floor(timeDifference / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((timeDifference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((timeDifference % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((timeDifference % (1000 * 60)) / 1000);
+        
+        return { days, hours, minutes, seconds };
+      }
+      
+      // If we've passed the target, show zeros
+      return { days: 0, hours: 0, minutes: 0, seconds: 0 };
+    };
 
-    return () => clearInterval(timer);
+    const updateCountdown = () => {
+      const newTime = calculateTimeToNextWednesday();
+      setTimeLeft(newTime);
+    };
+
+    // Update immediately
+    updateCountdown();
+    
+    // Update every second
+    const interval = setInterval(updateCountdown, 1000);
+    
+    return () => clearInterval(interval);
   }, []);
 
   return (
